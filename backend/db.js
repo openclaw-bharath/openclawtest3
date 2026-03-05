@@ -4,14 +4,14 @@ let todos = [
     id: 1,
     title: "Learn React",
     description: "Start learning React with Vite",
-    completed: false,
+    isCompleted: false,
     createdAt: new Date(),
   },
   {
     id: 2,
     title: "Learn Express.js",
     description: "Build REST APIs with Express",
-    completed: false,
+    isCompleted: false,
     createdAt: new Date(),
   },
 ];
@@ -34,7 +34,7 @@ export const createTodo = (title, description) => {
     id: nextId++,
     title,
     description,
-    completed: false,
+    isCompleted: false,
     createdAt: new Date(),
   };
   todos.push(newTodo);
@@ -64,6 +64,6 @@ export const toggleTodo = (id) => {
   const todo = todos.find((t) => t.id === parseInt(id));
   if (!todo) return null;
   
-  todo.completed = !todo.completed;
+  todo.isCompleted = !todo.isCompleted;
   return todo;
 };
